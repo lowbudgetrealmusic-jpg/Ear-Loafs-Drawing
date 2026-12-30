@@ -158,8 +158,9 @@ input::placeholder{color:#ffffff88}
 .xhair{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border:4px solid #ff1a3c;border-radius:50%;z-index:4;pointer-events:none;box-shadow:0 0 20px #ff1a3c,inset 0 0 20px #ff1a3c;animation:pulse .2s infinite alternate}
 .xhair:before,.xhair:after{content:"";position:absolute;background:#ff1a3c;left:50%;top:-14px;bottom:-14px;width:3px;margin-left:-1px}.xhair:after{left:-14px;right:-14px;top:50%;bottom:auto;width:auto;height:3px;margin:-1px 0 0}
 #intro{position:fixed;inset:0;z-index:200;background:#05030f}#introCv{position:absolute;inset:0;width:100%;height:100%}
-#introStart{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle,#2b1b6e,#05030f);text-align:center;padding:20px}
+#introStart{position:absolute;inset:0;overflow-y:auto;gap:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle,#2b1b6e,#05030f);text-align:center;padding:20px}
 #introStart .lg{font-family:'Syne';font-weight:800;font-size:clamp(26px,7vw,56px);background:linear-gradient(90deg,#7cff4a,#4cc9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#introStart>*{flex-shrink:0}#introStart .big{position:relative;z-index:2;min-height:56px;font-size:clamp(16px,5vw,22px)}
 #bIntroSkip{position:absolute;top:10px;right:10px;display:none;z-index:3}
 .lbrow{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #ffffff22;font-weight:700;font-size:18px}.lbrow .rk{width:38px;text-align:center;font-size:22px}.lbrow .nm{flex:1}.lbrow small{display:block;font-weight:500;opacity:.65;font-size:12px}.lbrow .sc{font-family:Syne;font-size:20px;color:#ffd23f}.lbrow.me{background:linear-gradient(90deg,#7b5cff44,transparent);border-radius:10px}
 #swatter{width:70px;height:154px;font-size:0;transform-origin:0 0}
@@ -186,6 +187,21 @@ input::placeholder{color:#ffffff88}
 #s-game.watch .top{padding-left:96px}
 .eggsp{position:fixed;pointer-events:none;z-index:44;font-size:16px;animation:eggsp 1s forwards}
 @keyframes eggsp{to{transform:translateY(34px) scale(.2);opacity:0}}
+
+#swArena{position:relative;width:min(100%,max(300px,calc((100vh - 200px)*1.3333)));width:min(100%,max(300px,calc((100dvh - 200px)*1.3333)));max-width:980px;aspect-ratio:4/3;margin:8px auto;border-radius:18px;overflow:hidden;border:5px solid #ffffff55;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 30% 20%,#2b1b6e,#0a0720 70%);box-shadow:0 0 40px #7b5cff55;cursor:crosshair;transition:border-color .3s,box-shadow .3s}
+.swe{position:absolute;left:50%;top:50%;font-size:calc(var(--u,320px)*.075);line-height:1;pointer-events:none;will-change:left,top,transform}
+.swe.g{filter:sepia(1) saturate(5) hue-rotate(2deg) drop-shadow(0 0 8px #ffd23f) drop-shadow(0 0 16px #ffd23f)}
+.swe.m{font-size:calc(var(--u,320px)*.22);filter:drop-shadow(0 0 18px #ff2bd6)}
+.swe.m::before{content:'👑';position:absolute;left:50%;top:-.45em;font-size:.45em;transform:translateX(-50%)}
+.swsp{position:absolute;pointer-events:none;font-weight:800;font-family:Syne,sans-serif;font-size:calc(var(--u,320px)*.06);text-shadow:0 0 6px #000,0 2px 0 #000;animation:swup .95s ease-out forwards;z-index:5;transform:translate(-50%,-50%)}
+@keyframes swup{0%{opacity:1;margin-top:0;scale:.6}20%{scale:1.3}100%{opacity:0;margin-top:-70px;scale:1}}
+.swsw{position:absolute;pointer-events:none;width:calc(var(--u,320px)*.09);height:calc(var(--u,320px)*.2);z-index:4}
+.swsw svg{width:100%;height:100%;overflow:visible}
+.swsw b{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:calc(var(--u,320px)*.028);white-space:nowrap;text-shadow:0 0 4px #000,0 0 4px #000}
+.swpart{position:absolute;pointer-events:none;font-size:calc(var(--u,320px)*.05);z-index:6}
+.swchip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;margin:2px;border:3px solid #fff5;border-radius:999px;background:#0008;font-weight:700;font-size:14px}
+.swchip i{width:10px;height:10px;border-radius:50%;display:inline-block}.swchip.on{background:#ffffff33;transform:scale(1.08)}
+#swArena.shake{animation:shk .35s}
 </style><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <meta name="theme-color" content="#1b1147"><meta name="apple-mobile-web-app-capable" content="yes"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -206,7 +222,7 @@ input::placeholder{color:#ffffff88}
 <div id="fly">🪰</div>
 
 <div id="fileWarn" style="display:none;background:#ffd23f;color:#000;padding:10px;text-align:center;font-weight:700;position:relative;z-index:70">⚠️ This page is opened from a file. To play with phones, upload it to Netlify Drop, GitHub Pages or any web host, then everyone opens that web address. (Laptops can still join by code.)</div>
-<div id="intro"><canvas id="introCv"></canvas><div id="introStart"><img class="logoimg" alt="Zombi3 Games" style="width:min(88vw,560px);border-radius:14px;box-shadow:0 0 70px #ff0a0a99"><div style="opacity:.8">presents</div><button class="btn big go" id="bIntroGo">▶ TAP TO START</button><div style="opacity:.6;font-size:14px">🔊 sound on • landscape looks best</div></div><button class="btn" id="bIntroSkip">SKIP ▶</button></div>
+<div id="intro"><canvas id="introCv"></canvas><div id="introStart"><img class="logoimg" alt="Zombi3 Games" style="width:auto;height:auto;max-width:88vw;max-height:38vh;max-height:38dvh;object-fit:contain;border-radius:14px;box-shadow:0 0 70px #ff0a0a99"><div style="opacity:.8">presents</div><button class="btn big go" id="bIntroGo">▶ TAP TO START</button><div style="opacity:.6;font-size:14px">🔊 sound on • landscape looks best</div></div><button class="btn" id="bIntroSkip">SKIP ▶</button></div>
 <section class="screen on center" id="s-home">
  <h1 id="mainTitle">EAR LOAFS<br>DRAWING<br>LMAO</h1>
  <div class="px" style="font-size:11px;color:var(--b)">PAINT • DRAW • GUESS • VOTE</div>
@@ -235,9 +251,10 @@ input::placeholder{color:#ffffff88}
   <button class="btn big" data-mode="show" style="background:var(--d)">🏆 DRAW-OFF</button>
   <button class="btn big go" data-mode="color">🖍️ COLOR-IN</button>
   <button class="btn big red" id="bCoop">🤝 CO-OP FLY STORY</button>
+  <button class="btn big" id="bSwarm" style="background:linear-gradient(135deg,#7cff4a,#ff2bd6);color:#08130a">🪰 FAMILY SWAT PARTY</button>
   <button class="btn big" data-mode="attack" style="background:linear-gradient(135deg,#ffb21f,#ff4f6d)">⚡ TIME ATTACK</button>
   <button class="btn big" data-mode="collab" style="background:linear-gradient(135deg,#4cc9ff,#7b5cff)">🤝 FAMILY CANVAS</button>
-  <div style="margin-top:8px;font-weight:700">Color-in: fill easy, medium and hard pictures with the bucket (set rounds to 3 for all three). Co-op: everyone fights the fly bosses together. Time attack: rapid-fire Pictionary — guess one word and the next appears instantly. Family canvas: everyone takes turns on one shared picture.<br>Pictionary: one draws, the rest guess — faster = more points.<br>Draw-off: everybody draws the same word, then vote!</div>
+  <div style="margin-top:8px;font-weight:700">Color-in: fill easy, medium and hard pictures with the bucket (set rounds to 3 for all three). Co-op: everyone fights the fly bosses together. Family Swat Party: one shared screen — everybody swats at once, then take turns in mini games, then team up on the Mega Fly. Time attack: rapid-fire Pictionary — guess one word and the next appears instantly. Family canvas: everyone takes turns on one shared picture.<br>Pictionary: one draws, the rest guess — faster = more points.<br>Draw-off: everybody draws the same word, then vote!</div>
   <div style="margin-top:8px" class="px"><span style="font-size:10px">ROUNDS:</span>
    <button class="btn" id="rMinus">-</button><span id="rNum" style="font-size:16px">1</span><button class="btn" id="rPlus">+</button>
    <span style="font-size:10px"> TIME:</span> <button class="btn" id="tBtn">60s</button></div>
@@ -300,6 +317,15 @@ input::placeholder{color:#ffffff88}
  <div class="px" style="font-size:10px;margin-top:8px">TAP FLIES 🪰 +10 • GOLDEN +50 • AVOID BEES 🐝 • 🧴 BUG SPRAY • ⏱️ SLOW-MO • 4 ROUNDS • 4 BOSSES 👑</div>
  <div id="flyEnd" class="box" style="display:none;max-width:420px;margin:14px auto"><div class="px" id="flyEndTxt" style="line-height:1.8;font-size:13px"></div>
   <button class="btn big go" id="bFlyAgain">🔁 AGAIN</button><button class="btn" id="bFlyLB">🏆 SCORES</button><button class="btn" id="bFlyBack">⬅ BACK</button></div>
+</section>
+<section class="screen center" id="s-swarm">
+ <h1 id="swTitle" style="font-size:clamp(16px,4.5vw,30px)">FAMILY SWAT PARTY</h1>
+ <div id="swSub" class="px" style="font-size:clamp(9px,2.6vw,13px);line-height:1.6;min-height:1.6em"></div>
+ <div class="top" style="justify-content:center;gap:10px;flex-wrap:wrap"><div class="timer" id="swTime">0</div><div id="swChips"></div></div>
+ <div id="swArena"></div>
+ <div id="swBoss" style="display:none;max-width:560px;margin:8px auto"><div class="px" style="font-size:11px;margin-bottom:4px">👑 MEGA FLY</div><div style="height:16px;border:3px solid #000;background:#2a0a3a;border-radius:10px;overflow:hidden"><i id="swBossBar" style="display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff2bd6,#ffd23f)"></i></div></div>
+ <div class="px" style="font-size:10px;margin-top:8px;line-height:1.8">TAP FLIES 🪰 +10 • GOLDEN ✨ +50 • BEES 🐝 COST POINTS • WATCH FOR YOUR TURN</div>
+ <button class="btn" id="bSwEnd" style="display:none">⏹ END GAME</button>
 </section>
 <section class="screen center" id="s-lb">
  <h1>LEADERBOARD</h1>
@@ -769,12 +795,12 @@ const ROUNDS=[
  {name:'THE PICNIC',total:50,bossAt:16,boss:0,bg:'radial-gradient(circle at 30% 20%,#2b1b6e,#0a0720 70%)'},
  {name:'MIDNIGHT GARDEN',total:50,bossAt:14,boss:1,bg:'radial-gradient(circle at 70% 20%,#12307a,#04061a 70%)'},
  {name:'THE HIVE',total:55,bossAt:14,boss:2,bg:'radial-gradient(circle at 50% 20%,#6b4a00,#1a0e00 75%)'},
- {name:'THE WEB',total:60,bossAt:12,boss:3,bg:'radial-gradient(circle at 50% 10%,#3a0f4d,#07020d 75%)'}];
+ {name:'THE WEB',total:68,bossAt:12,boss:3,bg:'radial-gradient(circle at 50% 10%,#3a0f4d,#07020d 75%)'}];
 const BOSSES=[
  {id:'zombzz',name:'ZOMBZZ, KING OF FLIES',hp:40,svg:BOSS_SVG,glow:'#ff2bd699'},
  {id:'luna',name:'LUNA, THE MIDNIGHT MOTH',hp:50,svg:MOTH_SVG,glow:'#4cc9ffcc'},
  {id:'hornet',name:'GENERAL STINGER',hp:60,svg:HORNET_SVG,glow:'#ffb21fcc'},
- {id:'spider',name:'ARACHNOX, THE WEB TYRANT',hp:80,svg:SPIDER_SVG,glow:'#7cff4acc'}];
+ {id:'spider',name:'ARACHNOX, THE WEB TYRANT',hp:66,svg:SPIDER_SVG,glow:'#7cff4acc'}];
 let bossBar=null;
 function banner(t,ms=2000,cls=''){const w=document.createElement('div');w.className='warn '+cls;w.innerHTML=t;arena.appendChild(w);setTimeout(()=>w.remove(),ms)}
 function wipe(){arena.querySelectorAll('.fl,.stain,.ft,.boss,#bossBar,.warn,.thread,.web,.xhair,.fxcv').forEach(e=>e.remove())}
@@ -835,12 +861,12 @@ function hornetUpd(b,dt){const W=arena.clientWidth-b.S,Hh=arena.clientHeight-b.S
 function shootWeb(b){const W=arena.clientWidth,Hh=arena.clientHeight,e=document.createElement('div');e.className='web';e.textContent='🕸️';e.style.left=(b.x+b.S/2)+'px';e.style.top=(b.y+b.S/2)+'px';arena.appendChild(e);
  const tx=60+Math.random()*(W-120),ty=Hh*.35+Math.random()*(Hh*.55);requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.left=tx+'px';e.style.top=ty+'px'}));FG.webs.push({e,x:tx,y:ty,exp:performance.now()+2900});bs.web()}
 function stuckNow(){FG.combo=0;FG.stuck=1.4;banner('STUCK IN THE WEB!',1400);sfx.no();bs.thud()}
-function spiderUpd(b,dt){b.tm+=dt;const W=arena.clientWidth-b.S,enter=Math.min(1,b.tm/1.4);b.x=W/2+Math.sin(b.tm*(.7+b.phase*.25))*W*.42;
+function spiderUpd(b,dt){b.tm+=dt;const W=arena.clientWidth-b.S,enter=Math.min(1,b.tm/1.4);b.x=W/2+Math.sin(b.tm*(.6+b.phase*.2))*W*.42;
  let lunge=0;b.lt-=dt;if(b.lt<=0&&!b.ls){b.ls=1;b.lp=0}if(b.ls){b.lp+=dt;const q=b.lp/1.4;lunge=Math.sin(Math.min(1,q)*Math.PI);if(q>=1){b.ls=0;b.lt=Math.max(2.5,6-b.phase*1.2)}}
  b.y=-b.S*1.1*(1-enter)-b.S*.1+(b.phase-1)*24+Math.sin(b.tm*1.3)*10+lunge*(arena.clientHeight*.4);
  b.th.style.left=(b.x+b.S/2)+'px';b.th.style.height=Math.max(0,b.y+b.S*.35)+'px';
  b.e.style.transform=`translate(${b.x}px,${b.y}px) rotate(${Math.sin(b.tm*2)*5}deg)`;
- if(enter>=1){b.wt-=dt;if(b.wt<=0){shootWeb(b);b.wt=Math.max(1.4,3.2-b.phase*.6)}}
+ if(enter>=1){b.wt-=dt;if(b.wt<=0){shootWeb(b);b.wt=Math.max(1.8,3.6-b.phase*.6)}}
  if(b.phase>=2){b.mt-=dt;if(b.mt<=0){b.mt=b.phase===2?3:2;for(let i=0;i<(b.phase===2?2:3);i++)addFly('fly',{x:b.x+b.S/2,y:b.y+b.S/2},'🕷️')}}}
 function bossUpdate(dt){const b=FG.boss;if(!b)return;({zombzz:zombUpd,luna:lunaUpd,hornet:hornetUpd,spider:spiderUpd})[b.kind](b,dt)}
 function coopHp(hp){const b=FG.boss;if(!b)return;b.hp=hp;bossBar.querySelector('i').style.width=Math.max(0,hp/b.max*100)+'%';const r=hp/b.max;if(b.phase===1&&r<=.6)bossPhaseUp(2);else if(b.phase===2&&r<=.25)bossPhaseUp(3);if(hp<=0)killBoss()}
@@ -1393,5 +1419,135 @@ function eggReset(hourly){if(!window.__eggDone&&!eggFound&&!bfEl)return;eggTime=
  if(window.__resetFly)window.__resetFly();if(hourly)overlay('🪰 the fly is back…',1600)}
 try{const tt=+localStorage.getItem('z3_egg_t')||0;if(tt&&Date.now()-tt<3600000){eggTime=tt;startButterfly(innerWidth*.7,innerHeight*.3,false)}}catch(e){}
 setInterval(()=>{if(eggTime&&Date.now()-eggTime>=3600000)eggReset(true)},20000);
+</script>
+
+<script>
+/* ===== FAMILY SWAT PARTY: one shared screen, everyone at once + turn-based mini games ===== */
+const SWCOL=['#ff4f6d','#4cc9ff','#7cff4a','#ffd23f','#c77dff','#ff9f1c','#2ee6a6','#ff7ad9'];
+const SW={on:false};
+const SWc={ents:new Map(),col:{},sc:{},who:null,m:'',canTap:false,last:0,lastLeft:-1,lastSmack:0,lastChip:0,lt:0};
+const swA=()=>document.getElementById('swArena');
+function swSize(){const a=swA();if(a)a.style.setProperty('--u',a.clientWidth+'px')}
+addEventListener('resize',swSize);
+const swShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const swAdd=(id,n)=>{if(players[id])players[id].score=Math.max(0,players[id].score+n)};
+
+/* ---------- host: simulation ---------- */
+function swStart(){
+ if(!isHost||H.phase==='run')return;
+ const ids=Object.keys(players),k=dur/60,f=x=>Math.max(10,Math.round(x*k)),col={};
+ ids.forEach((id,i)=>col[id]=SWCOL[i%SWCOL.length]);Object.values(players).forEach(p=>p.score=0);
+ const steps=[{m:'ffa',t:'🪰 SWAT FRENZY',s:'everyone swat at once!',d:f(30)}];
+ swShuf(ids).forEach(id=>steps.push({m:'solo',t:'⚡ SPEED TURN',s:'one at a time — everyone watches',d:12,who:id}));
+ steps.push({m:'bee',t:'🐝 BEE STORM',s:'swat the flies — bees cost points!',d:f(25)});
+ swShuf(ids).forEach(id=>steps.push({m:'gold',t:'✨ GOLDEN HUNT',s:'golden flies +50 • bees −40',d:10,who:id}));
+ steps.push({m:'mega',t:'👑 MEGA FLY',s:'everyone together — take it down!',d:f(45)});
+ H={phase:'run',mode:'swarm'};
+ Object.assign(SW,{on:true,steps,i:-1,ents:[],nid:1,last:performance.now(),snap:0,phase:'gap',t:.1,col,boss:null,spawn:0,left:0,sc0:0,bossDown:false});
+ clearInterval(SW.iv);
+ bc({t:'sw_start',col,players});bc({t:'banner',txt:'🪰 FAMILY SWAT PARTY!'});
+ SW.iv=setInterval(swTick,50)}
+function swTick(){
+ if(H.mode!=='swarm'||H.phase!=='run'||!isHost){clearInterval(SW.iv);SW.on=false;return}
+ const now=performance.now(),dt=Math.min(.1,(now-SW.last)/1000);SW.last=now;
+ if(SW.phase==='gap'){SW.t-=dt;if(SW.t<=0)swNext()}
+ else if(SW.phase==='intro'){SW.t-=dt;if(SW.t<=0)swBegin()}
+ else if(SW.phase==='play')swPlay(dt);
+ SW.snap+=dt;if(SW.snap>=.1){SW.snap=0;swSnap()}}
+function swNext(){
+ SW.i++;if(SW.i>=SW.steps.length)return swFinish();
+ const s=SW.step=SW.steps[SW.i];if(s.who&&!players[s.who])return swNext();
+ SW.ents=[];SW.boss=null;SW.bossDown=false;SW.phase='intro';SW.t=2.4;SW.left=s.d;SW.spawn=0;SW.sc0=s.who?players[s.who].score:0;
+ bc({t:'sw_step',m:s.m,title:s.t,sub:s.s,who:s.who||null,name:s.who?players[s.who].name:'',d:s.d,n:SW.i+1,total:SW.steps.length})}
+function swBegin(){SW.phase='play';if(SW.step.m==='mega'){const hp=28+12*Object.keys(players).length;SW.boss={id:'B',type:'mega',x:.5,y:.28,a:0,sp:0,tx:.5,ty:.3,nt:0,hp,max:hp,mt:3}}}
+function swSpawn(cfg,at){
+ const r=Math.random(),type=r<cfg.b?'bee':r<cfg.b+cfg.g?'gold':'fly',side=Math.random()*4|0;
+ let x=side<2?(side?1:0):Math.random(),y=side>=2?(side===2?0:1):Math.random();if(at){x=at.x;y=at.y}
+ const sp=(cfg.sp[0]+Math.random()*(cfg.sp[1]-cfg.sp[0]))*(type==='gold'?1.15:1);
+ SW.ents.push({id:SW.nid++,type,x,y,a:Math.atan2((.5-y)*.75,.5-x)+(Math.random()-.5),sp,tw:.8+Math.random()*1.2,life:type==='gold'?4.5:type==='bee'?7:60})}
+function swPlay(dt){
+ const s=SW.step,np=Math.max(1,Object.keys(players).length);
+ const cfg={ffa:{n:5+2*np,g:.08,b:.1,sp:[.1,.22]},bee:{n:6+2*np,g:.1,b:.45,sp:[.1,.2]},solo:{n:7,g:.1,b:.08,sp:[.18,.32]},gold:{n:6,g:.55,b:.3,sp:[.2,.36]},mega:{n:3,g:.05,b:.1,sp:[.1,.2]}}[s.m];
+ SW.left-=dt;SW.spawn-=dt;if(SW.spawn<=0&&SW.ents.length<cfg.n){SW.spawn=s.m==='mega'?2.8:.35;swSpawn(cfg)}
+ SW.ents.forEach(e=>{e.life-=dt;e.a+=(Math.random()-.5)*e.tw*dt*3;e.x+=Math.cos(e.a)*e.sp*dt;e.y+=Math.sin(e.a)*e.sp*dt/.75;
+  if(e.x<.03||e.x>.97){e.a=Math.PI-e.a;e.x=Math.max(.03,Math.min(.97,e.x))}if(e.y<.03||e.y>.97){e.a=-e.a;e.y=Math.max(.03,Math.min(.97,e.y))}});
+ SW.ents=SW.ents.filter(e=>e.life>0);
+ const b=SW.boss;if(b){b.nt-=dt;if(b.nt<=0){b.tx=.15+Math.random()*.7;b.ty=.15+Math.random()*.55;b.nt=1.3}const k=Math.min(1,dt*1.8);b.x+=(b.tx-b.x)*k;b.y+=(b.ty-b.y)*k;
+  b.mt-=dt;if(b.mt<=0){b.mt=3;for(let i=0;i<2;i++)swSpawn({g:0,b:0,sp:[.12,.22]},{x:b.x,y:b.y})}}
+ if(SW.left<=0)swEndStep()}
+function swEndStep(){
+ const s=SW.step;let msg='';
+ if(s.who&&players[s.who])msg=esc(players[s.who].name)+' scored '+(players[s.who].score-SW.sc0)+'!';
+ else if(s.m==='mega')msg=SW.bossDown?'👑 MEGA FLY DEFEATED!':'🪰 THE MEGA FLY ESCAPED!';
+ else{const top=Object.values(players).sort((a,b)=>b.score-a.score)[0];if(top)msg='LEADER: '+esc(top.name)+' '+top.score}
+ SW.ents=[];SW.boss=null;SW.phase='gap';SW.t=2.4;swSnap();bc({t:'sw_ev',k:'end',txt:msg})}
+function swFinish(){clearInterval(SW.iv);SW.on=false;SW.phase='done';partyLB();bc({t:'final',players});H.phase='lobby'}
+function swSnap(){
+ const T={fly:0,gold:1,bee:2},f=SW.ents.map(e=>[e.id,T[e.type],+e.x.toFixed(3),+e.y.toFixed(3),+e.a.toFixed(2),+e.sp.toFixed(3)]);
+ if(SW.boss)f.push(['B',3,+SW.boss.x.toFixed(3),+SW.boss.y.toFixed(3),0,0]);
+ const sc={};Object.entries(players).forEach(([id,p])=>sc[id]=p.score);
+ bc({t:'sw_s',f,sc,left:Math.max(0,Math.ceil(SW.left)),ph:SW.phase,bh:SW.boss?[SW.boss.hp,SW.boss.max]:0})}
+function swTap(m,from){
+ if(!SW.on||SW.phase!=='play'||!players[from])return;const s=SW.step;if(s.who&&s.who!==from)return;
+ const x=+m.x,y=+m.y;if(!(x>=0&&x<=1&&y>=0&&y<=1))return;
+ let best=null,bd=9;(SW.boss?SW.ents.concat([SW.boss]):SW.ents).forEach(e=>{const d=Math.hypot(e.x-x,(e.y-y)*.75),R=e.type==='mega'?.13:.065;if(d<R&&d<bd){bd=d;best=e}});
+ if(!best){bc({t:'sw_ev',k:'miss',by:from,x,y});return}
+ let pts;
+ if(best.type==='mega'){pts=10;best.hp--;swAdd(from,pts);
+  if(best.hp<=0){swAdd(from,150);Object.keys(players).forEach(id=>swAdd(id,40));SW.boss=null;SW.bossDown=true;SW.left=Math.min(SW.left,2);bc({t:'sw_ev',k:'boss',by:from,x:best.x,y:best.y,name:players[from].name});return}}
+ else{SW.ents=SW.ents.filter(e=>e!==best);pts=best.type==='gold'?50:best.type==='bee'?(s.m==='gold'?-40:-25):(s.m==='gold'?5:10);swAdd(from,pts)}
+ bc({t:'sw_ev',k:'hit',by:from,id:best.id,type:best.type,x,y,ex:best.x,ey:best.y,pts})}
+
+/* ---------- everyone: shared-screen display ---------- */
+function swChips(){const ids=Object.keys(SWc.sc).filter(id=>players[id]).sort((a,b)=>SWc.sc[b]-SWc.sc[a]);
+ $('#swChips').innerHTML=ids.map(id=>`<span class="swchip ${SWc.who===id?'on':''}" style="border-color:${SWc.col[id]||'#fff5'}"><i style="background:${SWc.col[id]||'#fff'}"></i>${players[id].emoji||''} ${esc(players[id].name)}${id===me?' (you)':''} <b>${SWc.sc[id]}</b></span>`).join('')}
+function swSwing(x,y,col,name){
+ const a=swA();if(!a)return;const d=document.createElement('div');d.className='swsw';d.style.left=(x*100)+'%';d.style.top=(y*100)+'%';
+ d.innerHTML='<svg viewBox="0 0 100 220" style="filter:drop-shadow(0 0 7px '+(col||'#fff')+')"><use href="#swSym" width="100" height="220"/></svg>'+(name?'<b style="color:'+(col||'#fff')+'">'+esc(name)+'</b>':'');
+ a.appendChild(d);d.animate([{transform:'translate(-35%,-92%) rotate(34deg) scale(1.1)',opacity:0},{transform:'translate(-35%,-92%) rotate(-38deg) scale(1.35)',opacity:1,offset:.35},{transform:'translate(-35%,-92%) rotate(6deg) scale(.9)',opacity:1,offset:.6},{transform:'translate(-35%,-92%) rotate(14deg) scale(1)',opacity:0}],{duration:480,easing:'ease-out'}).onfinish=()=>d.remove()}
+function swPop(x,y,txt,col){const a=swA(),d=document.createElement('div');d.className='swsp';d.style.left=(x*100)+'%';d.style.top=(y*100)+'%';d.style.color=col||'#fff';d.textContent=txt;a.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function swBurst(x,y,n,em){const a=swA();for(let i=0;i<n;i++){const d=document.createElement('div');d.className='swpart';d.textContent=em[i%em.length];d.style.left=(x*100)+'%';d.style.top=(y*100)+'%';a.appendChild(d);const ang=Math.random()*6.283,r=60+Math.random()*(n>10?220:90);d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(ang)*r}px,${Math.sin(ang)*r}px) scale(.3) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:700+Math.random()*600,easing:'ease-out'}).onfinish=()=>d.remove()}}
+function swClient(m){
+ switch(m.t){
+ case 'sw_start':players=m.players;SWc.col=m.col;SWc.sc={};Object.keys(players).forEach(id=>SWc.sc[id]=0);SWc.who=null;SWc.canTap=false;
+  SWc.ents.forEach(e=>e.el.remove());SWc.ents.clear();swA().querySelectorAll('.swsp,.swsw,.swpart').forEach(e=>e.remove());
+  show('swarm');swSize();$('#bSwEnd').style.display=isHost?'':'none';$('#swBoss').style.display='none';$('#swTitle').textContent='FAMILY SWAT PARTY';$('#swSub').textContent='';swChips();break;
+ case 'sw_step':{SWc.who=m.who;SWc.m=m.m;SWc.canTap=false;SWc.ents.forEach(e=>e.el.remove());SWc.ents.clear();$('#swBoss').style.display='none';
+  const mine=m.who===me,turn=m.who?(mine?'YOUR TURN! ':esc(m.name)+'’S TURN • '):'';
+  $('#swTitle').textContent=m.title+'  ('+m.n+'/'+m.total+')';$('#swSub').innerHTML=turn+esc(m.sub);
+  const a=swA();a.style.borderColor=m.who?(SWc.col[m.who]||'#fff'):'#ffffff55';a.style.boxShadow='0 0 46px '+(m.who?(SWc.col[m.who]||'#7b5cff')+'99':'#7b5cff55');
+  overlay(m.title+'<br><span style="font-size:.5em">'+(m.who?(mine?'YOU GO!':esc(m.name)+' GOES'):esc(m.sub))+'</span>',2200);sfx.start();swChips();break}
+ case 'sw_s':{SWc.sc=m.sc;$('#swTime').textContent=m.left;
+  if(m.ph==='play'&&m.left<=3&&m.left>0&&m.left!==SWc.lastLeft)sfx.tick();SWc.lastLeft=m.left;
+  SWc.canTap=m.ph==='play'&&(!SWc.who||SWc.who===me);
+  const seen=new Set();
+  m.f.forEach(r=>{const id=r[0];seen.add(id);let e=SWc.ents.get(id);
+   if(!e){const el=document.createElement('div');el.className='swe'+(r[1]===1?' g':r[1]===3?' m':'');el.textContent=r[1]===2?'🐝':'🪰';swA().appendChild(el);e={el,x:r[2],y:r[3],a:r[4],sp:r[5],tx:r[2],ty:r[3],t:r[1]};SWc.ents.set(id,e)}
+   e.a=r[4];e.sp=r[5];e.tx=r[2]+Math.cos(r[4])*r[5]*.1;e.ty=r[3]+Math.sin(r[4])*r[5]*.1/.75});
+  SWc.ents.forEach((e,id)=>{if(!seen.has(id)){e.el.remove();SWc.ents.delete(id)}});
+  if(m.bh){$('#swBoss').style.display='block';$('#swBossBar').style.width=Math.max(0,m.bh[0]/m.bh[1]*100)+'%'}else if(SWc.m==='mega'&&m.ph!=='play')$('#swBoss').style.display='none';
+  const nw=performance.now();if(nw-SWc.lastChip>300){SWc.lastChip=nw;swChips()}break}
+ case 'sw_ev':{const col=SWc.col[m.by],nm=(players[m.by]||{}).name||'';
+  if(m.k==='miss'){if(m.by!==me)swSwing(m.x,m.y,col,nm);break}
+  if(m.k==='hit'){if(m.by!==me)swSwing(m.x,m.y,col,nm);const e=SWc.ents.get(m.id);if(e){e.el.remove();SWc.ents.delete(m.id)}
+   swBurst(m.ex!=null?m.ex:m.x,m.ey!=null?m.ey:m.y,m.type==='mega'?3:m.type==='gold'?8:m.pts<0?5:4,m.pts<0?['💢','💥']:m.type==='gold'?['✨','⭐','💫']:['💥','·']);
+   swPop(m.x,m.y-.04,(m.pts>0?'+':'')+m.pts,m.pts<0?'#ff4f6d':col);
+   const n=performance.now();if(m.by===me||n-SWc.lastSmack>110){SWc.lastSmack=n;m.pts<0?sfx.no():m.type==='gold'?sfx.ok():sfx.smack()}break}
+  if(m.k==='boss'){const e=SWc.ents.get('B');if(e){e.el.remove();SWc.ents.delete('B')}swBurst(m.x,m.y,36,['💥','🔥','✨','🪰','💫','⭐']);const a=swA();a.classList.add('shake');setTimeout(()=>a.classList.remove('shake'),400);
+   sfx.ok();setTimeout(sfx.start,200);overlay('👑 MEGA FLY DEFEATED!<br><span style="font-size:.5em">'+esc(m.name)+' landed the final swat • +40 everyone</span>',2800);break}
+  if(m.k==='end'){overlay(m.txt,2000);sfx.ok()}break}
+ }}
+const _coSW=clientOn;clientOn=function(m){if(m&&m.t&&m.t.startsWith('sw_')){swClient(m);return}_coSW(m)};
+const _hoSW=hostOn;hostOn=function(m,from){if(m&&m.t==='sw_tap'){swTap(m,from);return}_hoSW(m,from)};
+function swFrame(t){requestAnimationFrame(swFrame);const sc=document.getElementById('s-swarm');if(!sc||!sc.classList.contains('on')){SWc.last=t;return}
+ const dt=Math.min(.05,(t-(SWc.last||t))/1000);SWc.last=t;
+ SWc.ents.forEach(e=>{if(e.t!==3){e.x+=Math.cos(e.a)*e.sp*dt;e.y+=Math.sin(e.a)*e.sp*dt/.75}const k=Math.min(1,dt*6);e.x+=(e.tx-e.x)*k;e.y+=(e.ty-e.y)*k;e.x=Math.max(0,Math.min(1,e.x));e.y=Math.max(0,Math.min(1,e.y));
+  e.el.style.left=(e.x*100)+'%';e.el.style.top=(e.y*100)+'%';e.el.style.transform=e.t===3?`translate(-50%,-50%) rotate(${Math.sin(t/220)*8}deg)`:`translate(-50%,-50%) rotate(${e.a+Math.PI/2}rad)`})}
+requestAnimationFrame(swFrame);
+swA().addEventListener('pointerdown',e=>{e.preventDefault();if(!SWc.canTap)return;const n=performance.now();if(n-SWc.lt<70)return;SWc.lt=n;
+ const r=swA().getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+ swSwing(x,y,SWc.col[me],'');sfx.swish();toHost({t:'sw_tap',x:+x.toFixed(4),y:+y.toFixed(4)})});
+$('#bSwarm').onclick=()=>{if(!isHost)return;sfx.start();swStart()};
+$('#bSwEnd').onclick=()=>{if(isHost&&SW.on)swFinish()};
 </script>
 </body></html>
